@@ -4,6 +4,8 @@ Browse any artist's albums and play 30 second song previews. *Levy* is Finnish f
 
 **Live demo:** https://esafi23.github.io/music-info-app/
 
+![Levy album page](docs/album.png)
+
 ## Features
 
 - Search any artist, with results updating as you type
