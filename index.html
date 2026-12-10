@@ -1,26 +1,25 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Music Info App</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-
-    <h1>Music Info App</h1>
-
-    <select id="artistSelect">
-        <option value="">Select an Artist</option>
-        <option value="Coldplay">Coldplay</option>
-        <option value="Adele">Adele</option>
-        <option value="Drake">Drake</option>
-        <option value="Eminem">Eminem</option>
-    </select>
-
-    <div id="albumInfo"></div>
-
-    <script src="script.js"></script>
-
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Browse any artist's albums and play 30 second previews." />
+    <meta name="theme-color" content="#f3f4f2" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>Levy</title>
+    <script>
+      // Pick the theme before the first paint, so dark mode users never see a white flash
+      try {
+        const saved = localStorage.getItem('levy-theme')
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+        document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light')
+      } catch {
+        document.documentElement.dataset.theme = 'light'
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>
