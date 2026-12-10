@@ -112,9 +112,12 @@ export function artworkAt(url: string, size: number) {
   return url.replace(/\/\d+x\d+bb\./, `/${size}x${size}bb.`)
 }
 
-export function releaseType(title: string): Release['type'] {
+export function releaseType(title: string, trackCount: number): Release['type'] {
   if (/ - Single$/i.test(title)) return 'single'
   if (/ - EP$/i.test(title)) return 'ep'
+  // some releases skip the suffix, e.g. "WE PRAY (Single Version)", so fall back to the length
+  if (trackCount <= 3) return 'single'
+  if (trackCount <= 6) return 'ep'
   return 'album'
 }
 
@@ -133,7 +136,7 @@ function toRelease(raw: RawCollection): Release {
     releaseDate: raw.releaseDate,
     trackCount: raw.trackCount,
     genre: raw.primaryGenreName,
-    type: releaseType(raw.collectionName),
+    type: releaseType(raw.collectionName, raw.trackCount),
     appleMusicUrl: raw.collectionViewUrl,
   }
 }

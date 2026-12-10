@@ -5,9 +5,14 @@ import { ApiError, artworkAt, cleanTitle, getAlbum, getArtist, releaseType, sear
 
 describe('release titles', () => {
   it('detects singles and EPs from the store title', () => {
-    expect(releaseType('Yellow - Single')).toBe('single')
-    expect(releaseType('Parachutes - EP')).toBe('ep')
-    expect(releaseType('Parachutes')).toBe('album')
+    expect(releaseType('Yellow - Single', 2)).toBe('single')
+    expect(releaseType('Parachutes - EP', 12)).toBe('ep')
+    expect(releaseType('Parachutes', 10)).toBe('album')
+  })
+
+  it('falls back to the track count when the title has no suffix', () => {
+    expect(releaseType('WE PRAY (Single Version)', 1)).toBe('single')
+    expect(releaseType('Midnight (Remixes)', 4)).toBe('ep')
   })
 
   it('removes the single and EP suffix', () => {
