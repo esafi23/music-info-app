@@ -1,0 +1,106 @@
+.intro {
+  max-width: 28ch;
+  font-size: var(--step-2);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--ink-soft);
+}
+
+.form {
+  margin-top: clamp(2rem, 6vw, 4rem);
+}
+
+.input {
+  width: 100%;
+  padding: 0 0 0.5rem;
+  border: 0;
+  border-bottom: 2px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--step-4);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  appearance: none;
+}
+
+.input::placeholder {
+  color: color-mix(in srgb, var(--ink) 22%, transparent);
+}
+
+.input:focus-visible {
+  outline: none;
+  border-bottom-color: var(--accent);
+}
+
+.input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.suggestions {
+  margin-top: 1.25rem;
+  color: var(--ink-soft);
+}
+
+.suggestion {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.suggestion:hover {
+  text-decoration-color: var(--accent);
+}
+
+.results {
+  margin-top: 2.5rem;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+}
+
+.name {
+  font-size: var(--step-2);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.row:hover .name {
+  color: var(--accent);
+}
+
+.genre {
+  flex-shrink: 0;
+  color: var(--ink-soft);
+  font-size: var(--step--1);
+}
+
+.skeleton {
+  display: block;
+  height: 1.5rem;
+  margin-block: 0.25rem;
+  border-radius: 2px;
+  background: var(--cover-empty);
+}
