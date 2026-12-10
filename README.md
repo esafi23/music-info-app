@@ -1,22 +1,23 @@
 # Music Info App
 
-A small web app that fetches an artist's **top albums from the Last.fm API** and shows them as a grid of album covers.
-Built with **vanilla JavaScript** and the Fetch API.
+A small web app that shows an artist's albums with cover art, using the iTunes Search API. Built with vanilla JavaScript and the Fetch API.
 
-**Live demo:** https://esafi23.github.io/music-info-app/
+Live demo: https://esafi23.github.io/music-info-app/
 
 ## Features
 
 - Pick an artist from the dropdown (Coldplay, Adele, Drake, Eminem)
-- Live request to the Last.fm `artist.gettopalbums` endpoint
-- Album names and cover art rendered dynamically
-- Friendly message when no albums are found, and errors logged to the console
+- Live request to the iTunes Search API, no API key needed
+- Albums sorted newest first, with cover art, title and release year
+- Loading, empty and error states shown in the UI
+- API data rendered with `textContent`, never parsed as HTML
 
 ## What it demonstrates
 
-- Calling a REST API with `fetch()` and handling JSON responses
-- Building UI from API data with DOM manipulation
-- Handling error and empty states
+- Calling a REST API with `fetch()` and `async`/`await`
+- Filtering and sorting JSON data before rendering
+- Building the UI from API data with DOM methods
+- Handling loading, error and empty states
 
 ## Run locally
 
@@ -26,7 +27,7 @@ cd music-info-app
 open index.html     # or double-click the file
 ```
 
-The app uses a Last.fm API key in `script.js`. To use your own, create one at https://www.last.fm/api/account/create and replace `apiKey`.
+No build step and no API key. The iTunes Search API is public and allows requests from the browser.
 
 ## Files
 
@@ -38,4 +39,4 @@ script.js    # API call and rendering
 
 ## Author
 
-**Eshaq Safi**, Full-Stack Developer (frontend focus) · [GitHub](https://github.com/esafi23) · [LinkedIn](https://www.linkedin.com/in/eshaq-safi)
+Eshaq Safi, Full-Stack Developer (frontend focus) · [GitHub](https://github.com/esafi23) · [LinkedIn](https://www.linkedin.com/in/eshaq-safi)
