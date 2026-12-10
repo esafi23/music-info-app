@@ -26,8 +26,8 @@ export function Layout() {
 
       <footer className={styles.footer}>
         <p>
-          Music data and 30 second previews from the{' '}
-          <a href="https://performance-partners.apple.com/search-api">iTunes Search API</a>.
+          Music data from the <a href="https://performance-partners.apple.com/search-api">iTunes Search API</a>.
+          Previews provided courtesy of iTunes.
         </p>
         <p>
           Built by <a href="https://github.com/esafi23">Eshaq Safi</a>

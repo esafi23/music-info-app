@@ -1,0 +1,14 @@
+.badge {
+  display: inline-block;
+  flex-shrink: 0;
+  line-height: 0;
+}
+
+.badge img {
+  height: 2.5rem;
+  width: auto;
+}
+
+.badge[data-size='small'] img {
+  height: 2rem;
+}

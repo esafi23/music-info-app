@@ -107,11 +107,20 @@ describe('album page', () => {
     expect(screen.getByRole('button', { name: "Play preview of Don't Panic" })).toHaveAttribute('aria-pressed', 'false')
   })
 
+  it('shows the Apple Music badge next to the previews', async () => {
+    mockItunes({ '/lookup': albumLookup })
+    renderApp('/album/1')
+
+    const badge = await screen.findByRole('link', { name: 'Listen to Parachutes on Apple Music' })
+    expect(badge).toHaveAttribute('href', 'https://music.apple.com/fi/album/1')
+    expect(screen.getByText(/2 songs\. Previews provided courtesy of iTunes/)).toBeInTheDocument()
+  })
+
   it('marks songs without a preview', async () => {
     mockItunes({ '/lookup': albumLookup })
     renderApp('/album/1')
 
     expect(await screen.findByText('No preview')).toBeInTheDocument()
-    expect(screen.getByText('Play a 30 second preview of 2 songs.')).toBeInTheDocument()
+    expect(screen.getByText(/Play a 30 second preview of 2 songs\./)).toBeInTheDocument()
   })
 })

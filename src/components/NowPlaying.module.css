@@ -80,3 +80,10 @@
 .close:hover {
   color: var(--ink);
 }
+
+/* on narrow phones the song title needs the room more than the badge */
+@media (max-width: 26rem) {
+  .badge {
+    display: none;
+  }
+}

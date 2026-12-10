@@ -1,5 +1,6 @@
 import { artworkAt } from '../api/itunes'
 import { usePlayer } from '../player/context'
+import { AppleMusicBadge } from './AppleMusicBadge'
 import { PlayIcon } from './PlayIcon'
 import styles from './NowPlaying.module.css'
 
@@ -18,6 +19,10 @@ export function NowPlaying() {
         <div className={styles.text}>
           <p className={styles.title}>{track.title}</p>
           <p className={styles.artist}>{track.artistName}</p>
+        </div>
+
+        <div className={styles.badge}>
+          <AppleMusicBadge href={track.appleMusicUrl} label={track.title} size="small" />
         </div>
 
         <button

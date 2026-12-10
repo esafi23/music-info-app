@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { Link, useParams } from 'react-router'
 import { artworkAt } from '../api/itunes'
 import { albumQuery } from '../api/queries'
+import { AppleMusicBadge } from '../components/AppleMusicBadge'
 import { Status } from '../components/Status'
 import { Tracklist } from '../components/Tracklist'
 import { formatLength, pluralize, releaseYear } from '../utils/format'
@@ -80,18 +81,17 @@ export function AlbumPage() {
           <Status title="No songs listed">The store doesn't list the songs for this release.</Status>
         ) : (
           <>
-            <p className={styles.hint}>
-              {previewCount > 0
-                ? `Play a 30 second preview of ${previewCount === tracks.length ? 'any song' : pluralize(previewCount, 'song')}.`
-                : 'No previews are available for this release.'}
-            </p>
+            <div className={styles.listen}>
+              <p className={styles.hint}>
+                {previewCount > 0
+                  ? `Play a 30 second preview of ${previewCount === tracks.length ? 'any song' : pluralize(previewCount, 'song')}. Previews provided courtesy of iTunes.`
+                  : 'No previews are available for this release.'}
+              </p>
+              <AppleMusicBadge href={album.appleMusicUrl} label={album.title} />
+            </div>
             <Tracklist tracks={tracks} />
           </>
         )}
-
-        <a className={styles.external} href={album.appleMusicUrl} target="_blank" rel="noreferrer">
-          Listen to the full album on Apple Music
-        </a>
       </div>
     </div>
   )

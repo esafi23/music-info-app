@@ -45,6 +45,7 @@ const track = (id: number, trackNumber: number, name: string, previewUrl?: strin
   trackTimeMillis: 266_000,
   previewUrl,
   artworkUrl100: 'https://is1-ssl.mzstatic.com/image/thumb/1/100x100bb.jpg',
+  trackViewUrl: `https://music.apple.com/fi/song/${id}`,
 })
 
 export const albumLookup = {

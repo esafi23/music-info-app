@@ -30,6 +30,7 @@ export type Track = {
   durationMs: number
   previewUrl: string | null
   artworkUrl: string
+  appleMusicUrl: string
 }
 
 export type AlbumWithTracks = {
@@ -90,6 +91,7 @@ type RawTrack = {
   trackTimeMillis?: number
   previewUrl?: string
   artworkUrl100: string
+  trackViewUrl: string
 }
 
 type RawResult = RawArtist | RawCollection | RawTrack
@@ -169,6 +171,7 @@ function toTrack(raw: RawTrack): Track {
     durationMs: raw.trackTimeMillis ?? 0,
     previewUrl: raw.previewUrl ?? null,
     artworkUrl: raw.artworkUrl100,
+    appleMusicUrl: raw.trackViewUrl,
   }
 }
 

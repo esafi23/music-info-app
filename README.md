@@ -27,7 +27,7 @@ Browse any artist's albums and play 30 second song previews. *Levy* is Finnish f
 | Tests | Vitest and React Testing Library |
 | Build and deploy | Vite, GitHub Actions to GitHub Pages |
 
-Data comes from the public [iTunes Search API](https://performance-partners.apple.com/search-api), which needs no API key.
+Data comes from the public [iTunes Search API](https://performance-partners.apple.com/search-api), which needs no API key. Album art and previews belong to their rights holders and are shown under Apple's terms for promotional content: previews are streamed only, credited "provided courtesy of iTunes" and shown next to an official Apple Music badge that links to the release.
 
 ## How it's built
 
