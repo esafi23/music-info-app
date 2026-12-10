@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { Link, useSearchParams } from 'react-router'
 import { artistSearchQuery } from '../api/queries'
 import { Status } from '../components/Status'
+import { TopAlbums } from '../components/TopAlbums'
 import { useDebouncedValue } from '../hooks/useDebouncedValue'
 import { pluralize } from '../utils/format'
 import styles from './SearchPage.module.css'
@@ -87,6 +88,8 @@ export function SearchPage() {
           )}
         </section>
       )}
+
+      {term === '' && <TopAlbums />}
     </>
   )
 }

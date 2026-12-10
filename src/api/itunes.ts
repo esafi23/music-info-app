@@ -22,6 +22,7 @@ export type Release = {
 
 export type Track = {
   id: number
+  albumId: number
   title: string
   artistName: string
   trackNumber: number
@@ -34,6 +35,21 @@ export type Track = {
 export type AlbumWithTracks = {
   album: Release
   tracks: Track[]
+}
+
+export type ChartEntry = {
+  rank: number
+  albumId: number
+  title: string
+  artistName: string
+  artistId: number | null
+  artworkUrl: string
+  genre: string
+}
+
+export type Chart = {
+  updated: string
+  entries: ChartEntry[]
 }
 
 export type ArtistWithReleases = {
@@ -66,6 +82,7 @@ type RawTrack = {
   wrapperType: 'track'
   kind: string
   trackId: number
+  collectionId: number
   trackName: string
   artistName: string
   trackNumber: number
@@ -144,6 +161,7 @@ function toRelease(raw: RawCollection): Release {
 function toTrack(raw: RawTrack): Track {
   return {
     id: raw.trackId,
+    albumId: raw.collectionId,
     title: raw.trackName,
     artistName: raw.artistName,
     trackNumber: raw.trackNumber,
@@ -214,4 +232,47 @@ export async function getAlbum(id: number, signal?: AbortSignal): Promise<AlbumW
     .sort((a, b) => a.discNumber - b.discNumber || a.trackNumber - b.trackNumber)
 
   return { album: toRelease(rawAlbum), tracks }
+}
+
+// The top albums chart comes from the older iTunes RSS feed, which still allows browser requests
+type Label = { label: string }
+
+type RawChartEntry = {
+  'im:name': Label
+  'im:image': Label[]
+  'im:artist': Label & { attributes?: { href: string } }
+  id: { attributes: { 'im:id': string } }
+  category: { attributes: { label: string } }
+}
+
+type ChartResponse = {
+  feed: { updated: Label; entry?: RawChartEntry[] }
+}
+
+/** "https://music.apple.com/fi/artist/linkin-park/148662?uo=2" -> 148662 */
+export function artistIdFromUrl(url: string | undefined) {
+  const match = url?.match(/\/artist\/[^/]+\/(\d+)/)
+  return match ? Number(match[1]) : null
+}
+
+export async function getTopAlbums(limit: number, signal?: AbortSignal): Promise<Chart> {
+  const response = await fetch(`${BASE_URL}/${COUNTRY}/rss/topalbums/limit=${limit}/json`, { signal })
+
+  if (!response.ok) {
+    throw new ApiError(response.status)
+  }
+
+  const data = (await response.json()) as ChartResponse
+  const entries = (data.feed.entry ?? []).map((raw, index) => ({
+    rank: index + 1,
+    albumId: Number(raw.id.attributes['im:id']),
+    title: raw['im:name'].label,
+    artistName: raw['im:artist'].label,
+    artistId: artistIdFromUrl(raw['im:artist'].attributes?.href),
+    // the last image is the largest; artworkAt() can scale it up from there
+    artworkUrl: raw['im:image'][raw['im:image'].length - 1].label,
+    genre: raw.category.attributes.label,
+  }))
+
+  return { updated: data.feed.updated.label, entries }
 }

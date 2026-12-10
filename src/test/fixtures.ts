@@ -37,6 +37,7 @@ const track = (id: number, trackNumber: number, name: string, previewUrl?: strin
   wrapperType: 'track',
   kind: 'song',
   trackId: id,
+  collectionId: 1,
   trackName: name,
   artistName: 'Coldplay',
   trackNumber,
@@ -54,4 +55,22 @@ export const albumLookup = {
     track(11, 1, "Don't Panic", 'https://audio-ssl.itunes.apple.com/dont-panic.m4a'),
     track(13, 3, 'Spies'),
   ],
+}
+
+const chartEntry = (id: number, name: string, artist: string, artistUrl?: string) => ({
+  'im:name': { label: name },
+  'im:image': [{ label: `https://is1-ssl.mzstatic.com/image/thumb/${id}/170x170bb.png` }],
+  'im:artist': artistUrl ? { label: artist, attributes: { href: artistUrl } } : { label: artist },
+  id: { attributes: { 'im:id': String(id) } },
+  category: { attributes: { label: 'Rock' } },
+})
+
+export const topAlbumsFeed = {
+  feed: {
+    updated: { label: '2026-12-10T14:18:27-07:00' },
+    entry: [
+      chartEntry(1, 'Parachutes', 'Coldplay', 'https://music.apple.com/fi/artist/coldplay/471744?uo=2'),
+      chartEntry(2, 'Christmas Songs', 'Various Artists'),
+    ],
+  },
 }

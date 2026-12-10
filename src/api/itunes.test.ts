@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { mockItunes } from '../test/render'
 import { albumLookup, artistLookup } from '../test/fixtures'
-import { ApiError, artworkAt, cleanTitle, getAlbum, getArtist, releaseType, searchArtists } from './itunes'
+import { ApiError, artistIdFromUrl, artworkAt, cleanTitle, getAlbum, getArtist, releaseType, searchArtists } from './itunes'
 
 describe('release titles', () => {
   it('detects singles and EPs from the store title', () => {
@@ -24,6 +24,13 @@ describe('release titles', () => {
 describe('artworkAt', () => {
   it('asks for a larger version of the cover', () => {
     expect(artworkAt('https://example.com/thumb/100x100bb.jpg', 600)).toBe('https://example.com/thumb/600x600bb.jpg')
+  })
+})
+
+describe('artistIdFromUrl', () => {
+  it('reads the id from an Apple Music artist link', () => {
+    expect(artistIdFromUrl('https://music.apple.com/fi/artist/linkin-park/148662?uo=2')).toBe(148662)
+    expect(artistIdFromUrl(undefined)).toBeNull()
   })
 })
 
